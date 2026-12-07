@@ -37,8 +37,12 @@ This repository aims to reproduce the computational workflow described in the pu
 
 | Tool / Method | Purpose | Status | Notes |
 |---|---|---|---|
-| GATK | Sequencing data preprocessing | ⬜ Pending | |
+| GATK4 MarkDuplicates | Identification and marking of duplicate reads | ⬜ Pending | |
+| GATK4 ApplyBQSR | Base quality score recalibration | ⬜ Pending | |
 | Mutect2 | Somatic SNV and small indel detection | ⬜ Pending | |
+| GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⬜ Pending | |
+| GATK4 FilterMutectCalls | Filtering of somatic variant calls | ⬜ Pending | |
+| bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | ⬜ Pending | |
 | VEP | Variant annotation | ⬜ Pending | |
 | FACETS | Allele-specific copy number analysis | ⬜ Pending | |
 | GISTIC | Identification of recurrent copy number alterations | ⬜ Pending | |
