@@ -1,0 +1,37 @@
+[0000] Computation ends..
+No. of OMP threads: 8
+Processor is running @3192.458109 MHz
+Runtime profile:
+
+        Time taken for main_mem function: 344.95 sec
+
+        IO times (sec) :
+        Reading IO time (reads) avg: 118.26, (118.26, 118.26)
+        Writing IO time (SAM) avg: 221.82, (221.82, 221.82)
+        Reading IO time (Reference Genome) avg: 3.54, (3.54, 3.54)
+        Index read time avg: 6.29, (6.29, 6.29)
+
+        Overall time (sec) (Excluding Index reading time):
+        PROCESS() (Total compute time + (read + SAM) IO time) : 334.94
+        MEM_PROCESS_SEQ() (Total compute time (Kernel + SAM)), avg: 315.00, (315.00, 315.00)
+
+         SAM Processing time (sec):
+        --WORKER_SAM avg: 37.65, (37.65, 37.65)
+
+        Kernels' compute time (sec):
+        Total kernel (smem+sal+bsw) time avg: 274.52, (274.52, 274.52)
+                SMEM compute avg: 179.59, (179.73, 179.43)
+                SAL compute avg: 34.81, (34.97, 34.69)
+                                MEM_SA avg: 25.66, (25.77, 25.58)
+
+                BSW time, avg: 51.82, (51.87, 51.75)
+
+Important parameter settings:
+        BATCH_SIZE: 512
+        MAX_SEQ_LEN_REF: 256
+        MAX_SEQ_LEN_QER: 128
+        MAX_SEQ_LEN8: 128
+        SEEDS_PER_READ: 500
+        SIMD_WIDTH8 X: 32
+        SIMD_WIDTH16 X: 16
+        AVG_SEEDS_PER_READ: 64
