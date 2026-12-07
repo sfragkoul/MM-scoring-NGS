@@ -1,4 +1,4 @@
-# Smoldering Multiple Myeloma Risk Score Analysis Pipeline
+# Smoldering Multiple Myeloma Risk Score Analysis
 
 
 
