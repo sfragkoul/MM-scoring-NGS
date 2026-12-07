@@ -1,0 +1,43 @@
+# Raw sequencing data
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
+# Alignment files
+*.sam
+*.bam
+*.bai
+*.cram
+*.crai
+
+# Reference genomes
+*.fa
+*.fa.gz
+*.fasta
+*.fasta.gz
+*.fai
+
+# Compressed datasets
+*.zip
+*.tar
+*.tar.gz
+
+# Local data directories
+data/
+reference/
+tmp/
+logs/
+
+# Python temporary files
+__pycache__/
+.ipynb_checkpoints/
+
+# R temporary files
+.Rhistory
+.RData
+.Rproj.user/
+
+# Windows temporary files
+Thumbs.db
+Desktop.ini
