@@ -34,3 +34,6 @@ bwa-mem2 mem \
     "${DATA}/SLGFSK-T_231336_r1_chr5_12_17.fastq.gz" \
     "${DATA}/SLGFSK-T_231336_r2_chr5_12_17.fastq.gz" \
     | samtools view -b -o "${OUT}/Tumor.bam" -
+	
+	
+	

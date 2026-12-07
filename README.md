@@ -31,7 +31,7 @@ This repository aims to reproduce the computational workflow described in the pu
 
 | Tool / Method | Purpose | Status | Notes |
 |---|---|---|---|
-| BWA-MEM | Alignment of sequencing reads to the reference genome | ⬜ Pending | |
+| BWA-MEM2 | Alignment of sequencing reads to the reference genome | 🟢 Completed | |
 
 ## 3. WGS Processing
 
