@@ -1,13 +1,11 @@
-# Whole-Genome Sequencing Analysis Pipeline
+# Smoldering Multiple Myeloma Risk Score Analysis Pipeline
 
-![Status](https://img.shields.io/badge/Status-Under%20Development-orange)
-![Analysis](https://img.shields.io/badge/Analysis-WGS-green)
+
 
 ## Overview
 
-This repository describes a whole-genome sequencing (WGS) analysis pipeline for investigating the genomic characteristics of Smoldering Multiple Myeloma (SMM) and distinguishing progressors from non-progressors.
+This repository aims to reproduce the computational workflow described in the publication [10.1200/JCO-25-00289](https://doi.org/10.1200/JCO-25-00289), focusing on genomic characterization, clonal evolution, mutational signature analysis and genomic risk stratification of patients with Smoldering Multiple Myeloma (SMM).
 
-The workflow includes sequence alignment, variant calling, copy number analysis, genomic scar scoring, clonal evolution, mutational signature analysis, and risk classification.
 
 ## Pipeline Implementation Status
 
