@@ -22,15 +22,14 @@ The workflow includes sequence alignment, variant calling, copy number analysis,
 
 ## 3. WGS Processing
 
-| Tool | Purpose |
-|---|---|
-| GATK | Sequencing data preprocessing |
-| Mutect2 | Somatic SNV and small indel detection |
-| VEP | Variant annotation |
-| FACETS | Allele-specific copy number analysis |
-| GISTIC | Identification of recurrent copy number alterations |
-| Manta | Structural variant (SV) detection |
-| maftools | Mutation analysis, visualization, and comparisons |
+
+- **GATK**: Sequencing data preprocessing
+- **Mutect2**: Somatic SNV and small indel detection
+- **VEP**: Variant annotation
+- **FACETS**: Allele-specific copy number analysis
+- **GISTIC**: Identification of recurrent copy number alterations
+- **Manta**: Structural variant (SV) detection
+- **maftools**: Mutation analysis, visualization, and comparisons
 
 ## 4. Genomic Scar Scoring and Phylogenetic Tree Reconstruction
 
@@ -42,27 +41,24 @@ The workflow includes sequence alignment, variant calling, copy number analysis,
 
 ## 5. SNV, SV, and CNA Signature Analysis
 
-| Tool | Purpose |
-|---|---|
-| sigminer | Extraction and analysis of SNV and SV signatures |
-| SigProfilerExtractor | Extraction of copy number alteration (CNA) signatures |
+- **sigminer**: Extraction and analysis of SNV and SV signatures
+- **SigProfilerExtractor**: Extraction of copy number alteration (CNA) signatures
 
 ## 6. Classification Model
 
 A genomic risk score was developed to distinguish between two groups of patients with Smoldering Multiple Myeloma (SMM):
 
-- **Progressors:** Patients who progress to Multiple Myeloma (MM).
-- **Non-progressors:** Patients without observed progression during follow-up.
+- **Progressors**: Patients who progress to Multiple Myeloma (MM).
+- **Non-progressors**: Patients without observed progression during follow-up.
 
 The risk score comprises five genomic features:
 
-| No. | Genomic feature |
-|---|---|
-| 1 | Gain of chromosome arm 1q (gain1q) |
-| 2 | NRAS mutation |
-| 3 | Chromosome 8 copy number alterations |
-| 4 | Genomic Scar Score (GSS) > 5.5 |
-| 5 | Focal deletion (9.3 Mb; threshold to be confirmed) |
+
+- Gain of chromosome arm 1q (gain1q)
+- NRAS mutation
+- Chromosome 8 copy number alterations
+- Genomic Scar Score (GSS) > 5.5
+- Focal deletion (>9.3 Mb)
 
 ## 7. Comparison of Cancer Cell Fraction (CCF) Distributions
 
@@ -75,7 +71,7 @@ Custom R scripts are used for statistical analysis, comparative analyses, and vi
 
 
 
-## Reference Publication
+### Reference Publication
 
 The analysis pipeline described in this repository is based on the methodology presented in the following publication:
 
@@ -88,3 +84,18 @@ The analysis pipeline described in this repository is based on the methodology p
 - **Full text:** [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC13267264/)
 
 This repository aims to reproduce the computational workflow described in the publication, focusing on genomic characterization, clonal evolution, mutational signature analysis, and genomic risk stratification of patients with Smoldering Multiple Myeloma (SMM).
+
+
+### Dataset for Pipeline Development and Testing
+
+For the development, implementation, and testing of the analysis
+pipeline, a publicly available dataset from the Galaxy Training
+Network is used.
+
+> Maier, W. (2019). **Training data for 'Somatic variant calling'
+> tutorial (Galaxy Training Material)** (Version v2). Zenodo.
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.2582555.svg)](https://doi.org/10.5281/zenodo.2582555)
+
+- **Data source:** [Zenodo](https://zenodo.org/records/2582555)
+- **DOI:** [10.5281/zenodo.2582555](https://doi.org/10.5281/zenodo.2582555)
