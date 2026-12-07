@@ -54,11 +54,13 @@ A genomic risk score was developed to distinguish between two groups of patients
 The risk score comprises five genomic features:
 
 
-- Gain of chromosome arm 1q (gain1q)
-- NRAS mutation
-- Chromosome 8 copy number alterations
-- Genomic Scar Score (GSS) > 5.5
-- Focal deletion (>9.3 Mb)
+| No. | Genomic feature |
+|---|---|
+| 1 | Gain of chromosome arm 1q (gain1q) |
+| 2 | NRAS mutation |
+| 3 | Chromosome 8 copy number alterations |
+| 4 | Genomic Scar Score (GSS) > 5.5 |
+| 5 | Focal deletion (>9.3 Mb) |
 
 ## 7. Comparison of Cancer Cell Fraction (CCF) Distributions
 
