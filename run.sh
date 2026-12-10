@@ -121,3 +121,13 @@ DBSNP="${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
 # gatk AnalyzeCovariates \
     # -before "${OUT}/Tumor.sorted.markdup.recal.table" \
     # -plots "${OUT}/Tumor.BQSR.pdf"
+	
+	
+## Somatic variant calling using Mutect2
+gatk Mutect2 \
+    -R "$REF" \
+    -I "${OUT}/Tumor.sorted.markdup.recal.bam" \
+    -I "${OUT}/Normal.sorted.markdup.recal.bam" \
+    -normal Normal \
+    --native-pair-hmm-threads "$THREADS" \
+    -O "${OUT}/somatic.unfiltered.vcf.gz"	

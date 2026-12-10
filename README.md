@@ -38,9 +38,10 @@ This repository aims to reproduce the computational workflow described in the pu
 | Tool / Method | Purpose | Status | Notes |
 |---|---|---|---|
 | GATK4 MarkDuplicates | Identification and marking of duplicate reads | 🟢 Completed  | |
-| GATK4 ApplyBQSR | Base quality score recalibration | 🟢 Completed | recalibraties BQ based on table from *BaseRecalibrator* which generates a recalibration table based on various covariates. The default covariates are read group, reported quality score, machine cycle, and nucleotide context |
-| Mutect2 | Somatic SNV and small indel detection | ⬜ Pending | |
-| GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⬜ Pending | |
+| GATK4 ApplyBQSR | Base quality score recalibration | 🟢 Completed | recalibraties BQ based on table from *BaseRecalibrator* which generates a recalibration table based on various covariates. The default covariates are read group, reported quality score, machine cycle, and nucleotide context. |
+| Mutect2 | Somatic SNV and small indel detection | 🟢 Completed  | Somatic SNV and small indel calling using Mutect2 in matched tumor–normal mode. |
+| GATK HaplotypeCaller | Germline variant calling | ❓ To be confirmed | Main manuscript cites Poplin et al. (reference 37), which describes HaplotypeCaller. Its specific use is not explicitly established in the supplementary methodology. |
+| GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⚪ Skipped | Panel of Normals and gnomAD germline resources were omitted in the initial technical implementation due to limitations of the test dataset. needs more than one Normal sample.|
 | GATK4 FilterMutectCalls | Filtering of somatic variant calls | ⬜ Pending | |
 | bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | ⬜ Pending | |
 | VEP | Variant annotation | ⬜ Pending | |
