@@ -43,7 +43,7 @@ This repository aims to reproduce the computational workflow described in the pu
 | GATK HaplotypeCaller | Germline variant calling | ❓ To be confirmed | Main manuscript cites Poplin et al. (reference 37), which describes HaplotypeCaller. Its specific use is not explicitly established in the supplementary methodology. |
 | GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⚪ Skipped | Panel of Normals and gnomAD germline resources were omitted in the initial technical implementation due to limitations of the test dataset. needs more than one Normal sample.|
 | GATK4 FilterMutectCalls | Filtering of somatic variant calls | 🟢 Completed  |The authors report a TLOD threshold of 5.3. In modern GATK4, FilterMutectCalls uses an adaptive filtering strategy, and the Mutect2 emission LOD threshold is distinct from the final filtering decision. |
-| bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | ⬜ Pending | |
+| bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | 🟢 Completed | |
 | VEP | Variant annotation | ⬜ Pending | |
 | FACETS | Allele-specific copy number analysis | ⬜ Pending | |
 | GISTIC | Identification of recurrent copy number alterations | ⬜ Pending | |
