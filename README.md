@@ -38,7 +38,7 @@ This repository aims to reproduce the computational workflow described in the pu
 | Tool / Method | Purpose | Status | Notes |
 |---|---|---|---|
 | GATK4 MarkDuplicates | Identification and marking of duplicate reads | 🟢 Completed  | |
-| GATK4 ApplyBQSR | Base quality score recalibration | ⬜ Pending | |
+| GATK4 ApplyBQSR | Base quality score recalibration | 🟢 Completed | recalibraties BQ based on table from *BaseRecalibrator* which generates a recalibration table based on various covariates. The default covariates are read group, reported quality score, machine cycle, and nucleotide context |
 | Mutect2 | Somatic SNV and small indel detection | ⬜ Pending | |
 | GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⬜ Pending | |
 | GATK4 FilterMutectCalls | Filtering of somatic variant calls | ⬜ Pending | |

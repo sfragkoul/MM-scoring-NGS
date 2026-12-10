@@ -53,23 +53,71 @@ mkdir -p "$OUT"
     # -I "$DBSNP"	
 
 	
-## sort and mark duplicates
-for SAMPLE in Normal Tumor; do
+# sort and mark duplicates
+# for SAMPLE in Normal Tumor; do
 
-    # Coordinate sorting
-    samtools sort \
-        -@ "$THREADS" \
-        -o "${OUT}/${SAMPLE}.sorted.bam" \
-        "${OUT}/${SAMPLE}.bam"
+    #Coordinate sorting
+    # samtools sort \
+        # -@ "$THREADS" \
+        # -o "${OUT}/${SAMPLE}.sorted.bam" \
+        # "${OUT}/${SAMPLE}.bam"
 
-    # Mark duplicate reads
-    gatk MarkDuplicates \
-        -I "${OUT}/${SAMPLE}.sorted.bam" \
-        -O "${OUT}/${SAMPLE}.sorted.markdup.bam" \
-        -M "${OUT}/${SAMPLE}.sorted.markdup.metrics.txt" \
-        --REMOVE_DUPLICATES false \
-        --CREATE_INDEX true
+    #Mark duplicate reads
+    # gatk MarkDuplicates \
+        # -I "${OUT}/${SAMPLE}.sorted.bam" \
+        # -O "${OUT}/${SAMPLE}.sorted.markdup.bam" \
+        # -M "${OUT}/${SAMPLE}.sorted.markdup.metrics.txt" \
+        # --REMOVE_DUPLICATES false \
+        # --CREATE_INDEX true
 
-done
+# done
+
+
+# Harmonize dbSNP chromosome names with the reference
+# printf "5\tchr5\n12\tchr12\n17\tchr17\n" \
+    # > "${DATA}/chr_mapping.txt"
+
+# bcftools annotate \
+    # --rename-chrs "${DATA}/chr_mapping.txt" \
+    # -Oz \
+    # -o "${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz" \
+    # "${DATA}/dbsnp.b147.chr5_12_17.vcf.gz"
+
+# gatk IndexFeatureFile \
+    # -I "${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
+
+DBSNP="${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
+
+# Verify chromosome names
+# tabix -l "$DBSNP"
+
+# cut -f1,2 "${REF}.fai"
 	
-	
+#Generate base quality score recalibration tables
+# for SAMPLE in Normal Tumor; do
+
+    # gatk BaseRecalibrator \
+        # -R "$REF" \
+        # -I "${OUT}/${SAMPLE}.sorted.markdup.bam" \
+        # --known-sites "$DBSNP" \
+        # -O "${OUT}/${SAMPLE}.sorted.markdup.recal.table"
+
+# done	
+
+
+# Apply base quality score recalibration
+# for SAMPLE in Normal Tumor; do
+
+    # gatk ApplyBQSR \
+        # -R "$REF" \
+        # -I "${OUT}/${SAMPLE}.sorted.markdup.bam" \
+        # --bqsr-recal-file "${OUT}/${SAMPLE}.sorted.markdup.recal.table" \
+        # -O "${OUT}/${SAMPLE}.sorted.markdup.recal.bam" \
+        # --create-output-bam-index true
+
+# done
+
+# optional to viz BQSR
+# gatk AnalyzeCovariates \
+    # -before "${OUT}/Tumor.sorted.markdup.recal.table" \
+    # -plots "${OUT}/Tumor.BQSR.pdf"
