@@ -123,11 +123,64 @@ DBSNP="${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
     # -plots "${OUT}/Tumor.BQSR.pdf"
 	
 	
-## Somatic variant calling using Mutect2
-gatk Mutect2 \
-    -R "$REF" \
-    -I "${OUT}/Tumor.sorted.markdup.recal.bam" \
-    -I "${OUT}/Normal.sorted.markdup.recal.bam" \
-    -normal Normal \
-    --native-pair-hmm-threads "$THREADS" \
-    -O "${OUT}/somatic.unfiltered.vcf.gz"	
+# Somatic variant calling using Mutect2
+# gatk Mutect2 \
+    # -R "$REF" \
+    # -I "${OUT}/Tumor.sorted.markdup.recal.bam" \
+    # -I "${OUT}/Normal.sorted.markdup.recal.bam" \
+    # -normal Normal \
+    # --native-pair-hmm-threads "$THREADS" \
+    # -O "${OUT}/somatic.unfiltered.vcf.gz"	
+	
+	
+# Filter raw somatic variant calls
+# gatk FilterMutectCalls \
+    # -R "$REF" \
+    # -V "${OUT}/somatic.unfiltered.vcf.gz" \
+    # -O "${OUT}/somatic.filtered.vcf.gz"	
+	
+# Retain PASS variants with at least 10X coverage in both samples
+# bcftools view \
+    # -f PASS \
+    # -i 'MIN(FMT/DP)>=10' \
+    # -Oz \
+    # -o "${OUT}/somatic.filtered.PASS.DP10.vcf.gz" \
+    # "${OUT}/somatic.filtered.vcf.gz"
+
+# Index final filtered VCF
+# bcftools index -t "${OUT}/somatic.filtered.PASS.DP10.vcf.gz"
+
+
+
+
+# Summarize variant counts across filtering stages
+# {
+    # echo "Somatic variant filtering summary"
+    # echo "================================"
+    # echo ""
+
+    # echo -n "Raw Mutect2 calls: "
+    # bcftools view -H "${OUT}/somatic.unfiltered.vcf.gz" | wc -l
+
+    # echo -n "PASS variants after FilterMutectCalls: "
+    # bcftools view -H -f PASS "${OUT}/somatic.filtered.vcf.gz" | wc -l
+
+    # echo -n "PASS variants with minimum 10X coverage: "
+    # bcftools view -H "${OUT}/somatic.filtered.PASS.DP10.vcf.gz" | wc -l
+
+# } > "${OUT}/somatic.filtering.summary.txt"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	

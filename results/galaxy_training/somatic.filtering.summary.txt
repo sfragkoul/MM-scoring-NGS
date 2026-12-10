@@ -1,0 +1,6 @@
+Somatic variant filtering summary
+================================
+
+Raw Mutect2 calls: 2659
+PASS variants after FilterMutectCalls: 402
+PASS variants with minimum 10X coverage: 315
