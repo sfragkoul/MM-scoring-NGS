@@ -226,22 +226,32 @@ DBSNP="${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
 	
 ## Convert annotated VCF to MAF
 
-## Decompress annotated VCF while preserving the original
-gunzip -kf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz"
+# Decompress annotated VCF while preserving the original
+# gunzip -kf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz"
 
-## VCF-to-MAF conversion
-vcf2maf.pl \
-    --input-vcf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf" \
-    --output-maf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.maf" \
-    --tumor-id Tumor \
-    --normal-id Normal \
-    --ref-fasta "$REF" \
-    --ncbi-build GRCh37 \
-    --species homo_sapiens \
-    --inhibit-vep	
+# VCF-to-MAF conversion
+# vcf2maf.pl \
+    # --input-vcf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf" \
+    # --output-maf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.maf" \
+    # --tumor-id Tumor \
+    # --normal-id Normal \
+    # --ref-fasta "$REF" \
+    # --ncbi-build GRCh37 \
+    # --species homo_sapiens \
+    # --inhibit-vep	
 	
 	
-	
+## FACETS - SNP pileup
+conda run --no-capture-output -n mm-facets snp-pileup \
+    -g \
+    -q15 \
+    -Q20 \
+    -P500 \
+    -r10,0 \
+    "$DBSNP" \
+    "${OUT}/facets.snp_pileup.csv.gz" \
+    "${OUT}/Normal.sorted.markdup.recal.bam" \
+    "${OUT}/Tumor.sorted.markdup.recal.bam"	
 	
 	
 	

@@ -64,7 +64,7 @@ conda env create -f environments/mm-facets.yml
 | GATK4 FilterMutectCalls | Filtering of somatic variant calls | 🟢 Completed  |The authors report a TLOD threshold of 5.3. In modern GATK4, FilterMutectCalls uses an adaptive filtering strategy, and the Mutect2 emission LOD threshold is distinct from the final filtering decision. |
 | bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | 🟢 Completed | |
 | VEP | Variant annotation | 🟢 Completed | used bed for targets, but can be modified in the final pipeline. |
-| FACETS | Allele-specific copy number analysis | ⬜ Pending | |
+| FACETS | Allele-specific copy number analysis | 🟢 Completed | |
 | GISTIC | Identification of recurrent copy number alterations | ⬜ Pending | |
 | Manta | Structural variant (SV) detection | ⬜ Pending | |
 | maftools | Mutation analysis, visualization, and comparisons | ⬜ Pending | |
