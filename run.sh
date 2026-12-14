@@ -184,47 +184,61 @@ DBSNP="${DATA}/dbsnp.b147.chr5_12_17.renamed.vcf.gz"
     # -c "$HOME/.vep" \
     # --CACHE_VERSION 116
 
-## Define capture target regions
-BED="${DATA}/capture_targets_chr5_12_17.bed"
+# Define capture target regions
+# BED="${DATA}/capture_targets_chr5_12_17.bed"
 
-## Keep variants overlapping capture target regions
-bcftools view \
-    -R "$BED" \
-    -Oz \
-    -o "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" \
-    "${OUT}/somatic.filtered.PASS.DP10.vcf.gz"
+# Keep variants overlapping capture target regions
+# bcftools view \
+    # -R "$BED" \
+    # -Oz \
+    # -o "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" \
+    # "${OUT}/somatic.filtered.PASS.DP10.vcf.gz"
 
-## Index target-specific VCF
-bcftools index -f -t "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz"
+# Index target-specific VCF
+# bcftools index -f -t "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz"
 
-## Functional variant annotation using Ensembl VEP
-conda run --no-capture-output -n mm-vep vep \
-    --input_file "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" \
-    --output_file "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz" \
+# Functional variant annotation using Ensembl VEP
+# conda run --no-capture-output -n mm-vep vep \
+    # --input_file "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" \
+    # --output_file "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz" \
+    # --species homo_sapiens \
+    # --assembly GRCh37 \
+    # --cache \
+    # --cache_version 116 \
+    # --offline \
+    # --dir_cache "$HOME/.vep" \
+    # --fasta "$REF" \
+    # --vcf \
+    # --everything \
+    # --fork "$THREADS" \
+    # --compress_output bgzip \
+    # --force_overwrite
+
+# Index annotated VCF
+# bcftools index -f -t "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz"
+
+# Update filtering summary
+# {
+    # echo -n "PASS DP10 variants within capture targets: "
+    # bcftools view -H "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" | wc -l
+# } >> "${OUT}/somatic.filtering.summary.txt"
+	
+	
+## Convert annotated VCF to MAF
+
+## Decompress annotated VCF while preserving the original
+gunzip -kf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz"
+
+## VCF-to-MAF conversion
+vcf2maf.pl \
+    --input-vcf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf" \
+    --output-maf "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.maf" \
+    --tumor-id Tumor \
+    --normal-id Normal \
+    --ref-fasta "$REF" \
+    --ncbi-build GRCh37 \
     --species homo_sapiens \
-    --assembly GRCh37 \
-    --cache \
-    --cache_version 116 \
-    --offline \
-    --dir_cache "$HOME/.vep" \
-    --fasta "$REF" \
-    --vcf \
-    --everything \
-    --fork "$THREADS" \
-    --compress_output bgzip \
-    --force_overwrite
-
-## Index annotated VCF
-bcftools index -f -t "${OUT}/somatic.filtered.PASS.DP10.targets.annotated.vcf.gz"
-
-## Update filtering summary
-{
-    echo -n "PASS DP10 variants within capture targets: "
-    bcftools view -H "${OUT}/somatic.filtered.PASS.DP10.targets.vcf.gz" | wc -l
-} >> "${OUT}/somatic.filtering.summary.txt"
-	
-	
-	
+    --inhibit-vep	
 	
 	
 	
