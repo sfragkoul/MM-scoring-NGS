@@ -6,6 +6,25 @@
 
 This repository aims to reproduce the computational workflow described in the publication [10.1200/JCO-25-00289](https://doi.org/10.1200/JCO-25-00289), focusing on genomic characterization, clonal evolution, mutational signature analysis and genomic risk stratification of patients with Smoldering Multiple Myeloma (SMM).
 
+## Environment setup
+
+The pipeline uses three separate Conda environments to avoid
+software dependency conflicts.
+
+| Environment | Main tools |
+|---|---|
+| mm-scoring | BWA-MEM2, SAMtools, BCFtools, GATK4, vcf2maf |
+| mm-vep | Ensembl VEP |
+| mm-facets | snp-pileup, R, FACETS |
+
+Create the environments using the provided YAML files:
+
+```bash
+conda env create -f environments/mm-scoring.yml
+conda env create -f environments/mm-vep.yml
+conda env create -f environments/mm-facets.yml
+```
+
 
 ## Pipeline Implementation Status
 
