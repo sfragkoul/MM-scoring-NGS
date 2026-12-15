@@ -35,6 +35,7 @@ conda env create -f environments/mm-facets.yml
 | 🟢 Completed | Successfully implemented and tested |
 | 🔴 Blocked | Technical issues or missing dependencies |
 | ⚪ Skipped | Intentionally excluded from the current implementation |
+| ❓ To be confirmed| Further discussion needed|
 
 ## 1. Original Study Data Specifications
 
@@ -60,7 +61,7 @@ conda env create -f environments/mm-facets.yml
 | GATK4 ApplyBQSR | Base quality score recalibration | 🟢 Completed | recalibraties BQ based on table from *BaseRecalibrator* which generates a recalibration table based on various covariates. The default covariates are read group, reported quality score, machine cycle, and nucleotide context. |
 | Mutect2 | Somatic SNV and small indel detection | 🟢 Completed  | Somatic SNV and small indel calling using Mutect2 in matched tumor–normal mode. |
 | GATK HaplotypeCaller | Germline variant calling | ❓ To be confirmed | Main manuscript cites Poplin et al. (reference 37), which describes HaplotypeCaller. Its specific use is not explicitly established in the supplementary methodology. |
-| GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⚪ Skipped | Panel of Normals and gnomAD germline resources were omitted in the initial technical implementation due to limitations of the test dataset. needs more than one Normal sample.|
+| GATK4 CreateSomaticPanelOfNormals | Generation of Panel of Normals (PoN) | ⚪ Skipped | Needs more than one Normal sample to execute.|
 | GATK4 FilterMutectCalls | Filtering of somatic variant calls | 🟢 Completed  |The authors report a TLOD threshold of 5.3. In modern GATK4, FilterMutectCalls uses an adaptive filtering strategy, and the Mutect2 emission LOD threshold is distinct from the final filtering decision. |
 | bcftools | Extraction of PASS variants with at least 10× coverage in both tumor and normal samples | 🟢 Completed | |
 | VEP | Variant annotation | 🟢 Completed | used bed for targets, but can be modified in the final pipeline. |
